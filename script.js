@@ -15,6 +15,10 @@ const yourListEl = document.getElementById("your-list");
 const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
 
+function renderArmy() {
+  yourListEl.innerHTML = "";
+}
+
 for (let i = 0; i < units.length; i++) {
   const li = document.createElement("li");
   li.textContent = `${units[i].name} ${units[i].points} pts `;
