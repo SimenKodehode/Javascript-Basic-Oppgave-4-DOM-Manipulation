@@ -15,13 +15,28 @@ const yourListEl = document.getElementById("your-list");
 const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
 
+function calculateTotalPoints() {
+  let totalPoints = 0;
+  for (let i = 0; i < armyList.length; i++) {
+    totalPoints += armyList[i].points;
+  }
+  return totalPoints;
+}
+
 function renderArmy() {
   yourListEl.innerHTML = "";
+  for (let i = 0; i < armyList.length; i++) {
+    const li = document.createElement("li");
+    li.textContent = `${armyList[i].name} - ${armyList[i].points} pts`;
+
+    yourListEl.appendChild(li);
+  }
+  totalPointsEl.textContent = calculateTotalPoints();
 }
 
 for (let i = 0; i < units.length; i++) {
   const li = document.createElement("li");
-  li.textContent = `${units[i].name} ${units[i].points} pts `;
+  li.textContent = `${units[i].name} - ${units[i].points} pts `;
 
   const btn = document.createElement("button");
   btn.textContent = "add";
@@ -32,5 +47,6 @@ for (let i = 0; i < units.length; i++) {
   btn.addEventListener("click", function () {
     armyList.push(units[i]);
     console.log(armyList);
+    renderArmy();
   });
 }
