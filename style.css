@@ -9,6 +9,9 @@ header {
 }
 main {
   height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 footer {
   height: 5vh;
@@ -16,9 +19,9 @@ footer {
 
 .decoration-box {
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
-  gap: 20rem;
+  gap: 15rem;
 }
 
 .unit-box {
