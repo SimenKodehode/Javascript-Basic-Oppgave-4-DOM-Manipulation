@@ -14,6 +14,7 @@ let armyList = [];
 const yourListEl = document.getElementById("your-list");
 const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
+const maxPoints = document.getElementById("points-limit");
 
 function calculateTotalPoints() {
   let totalPoints = 0;
@@ -46,7 +47,6 @@ for (let i = 0; i < units.length; i++) {
 
   btn.addEventListener("click", function () {
     armyList.push(units[i]);
-    console.log(armyList);
     renderArmy();
   });
 }
