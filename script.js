@@ -1,4 +1,5 @@
 const units = [
+  // array containing all the units
   { name: "devilfish", points: 95 },
   { name: "twin lance", points: 185 },
   { name: "commander farsight", points: 70 },
@@ -8,7 +9,7 @@ const units = [
   { name: "broadside battlesuit", points: 75 },
   { name: "ghostkeel battlesuit", points: 170 },
 ];
-
+// empty array we fill when building our list
 let armyList = [];
 
 const yourListEl = document.getElementById("your-list");
@@ -32,7 +33,15 @@ function renderArmy() {
     const li = document.createElement("li");
     li.textContent = `${armyList[i].name} - ${armyList[i].points} pts`;
 
+    const btn = document.createElement("button");
+    btn.textContent = "remove";
+    li.appendChild(btn);
     yourListEl.appendChild(li);
+
+    btn.addEventListener("click", function () {
+      armyList.splice(i, 1);
+      renderArmy();
+    });
   }
   totalPointsEl.textContent = calculateTotalPoints();
 
