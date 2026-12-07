@@ -10,3 +10,11 @@ const units = [
 ];
 
 let armylist = [];
+
+const list = document.getElementById("my-units");
+
+for (let i = 0; i < units.length; i++) {
+  const li = document.createElement("li");
+  li.textContent = `${units[i].name}  ${units[i].points} `;
+  list.appendChild(li);
+}
