@@ -22,6 +22,10 @@ footer {
   align-items: start;
   justify-content: center;
   gap: 15rem;
+  max-height: fit-content;
+}
+.decoration-box li {
+  margin-bottom: 0.5rem;
 }
 
 .unit-box {
