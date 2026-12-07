@@ -14,7 +14,9 @@ let armyList = [];
 const yourListEl = document.getElementById("your-list");
 const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
-const maxPoints = document.getElementById("points-limit");
+const maxPointsLimit = document.getElementById("points-limit");
+
+maxPointsLimit.addEventListener("input", renderArmy);
 
 function calculateTotalPoints() {
   let totalPoints = 0;
@@ -33,6 +35,13 @@ function renderArmy() {
     yourListEl.appendChild(li);
   }
   totalPointsEl.textContent = calculateTotalPoints();
+
+  const limit = Number(maxPointsLimit.value);
+  if (limit < calculateTotalPoints() && limit > 0) {
+    totalPointsEl.style.color = "red";
+  } else {
+    totalPointsEl.style.color = "";
+  }
 }
 
 for (let i = 0; i < units.length; i++) {
