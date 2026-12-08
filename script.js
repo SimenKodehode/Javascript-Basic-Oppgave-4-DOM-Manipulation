@@ -17,7 +17,7 @@ const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
 const maxPointsLimit = document.getElementById("points-limit");
 
-maxPointsLimit.addEventListener("input", renderArmy);
+maxPointsLimit.addEventListener("input", renderArmy); //event listener that checks if your over your max point limit
 
 // function for checking total points
 function calculateTotalPoints() {
@@ -35,11 +35,13 @@ function renderArmy() {
     const li = document.createElement("li");
     li.textContent = `${armyList[i].name} - ${armyList[i].points} pts`;
 
-    const btn = document.createElement("button");
+    const btn = document.createElement("button"); //creates the remove bitton
     btn.textContent = "remove";
-    li.appendChild(btn);
-    yourListEl.appendChild(li);
 
+    li.appendChild(btn); //appends the button to the html
+    yourListEl.appendChild(li); //appends the list to the html
+
+    // event listener for checking if you click the remove button
     btn.addEventListener("click", function () {
       armyList.splice(i, 1);
       renderArmy();
@@ -61,12 +63,13 @@ for (let i = 0; i < units.length; i++) {
   const li = document.createElement("li");
   li.textContent = `${units[i].name} - ${units[i].points} pts `;
 
-  const btn = document.createElement("button");
+  const btn = document.createElement("button"); //creates the "add" button on the avalable units list
   btn.textContent = "add";
 
-  li.appendChild(btn);
-  list.appendChild(li);
+  li.appendChild(btn); //appends the button to the html
+  list.appendChild(li); //appends the list to the html
 
+  // event listener that checks if you click the add button
   btn.addEventListener("click", function () {
     armyList.push(units[i]);
     renderArmy();
