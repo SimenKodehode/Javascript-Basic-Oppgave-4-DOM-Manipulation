@@ -20,10 +20,16 @@ footer {
 .decoration-box {
   display: flex;
   align-items: start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 15rem;
-  max-height: fit-content;
+  height: 60vh;
 }
+#your-army {
+  height: 60vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 .decoration-box li {
   margin-bottom: 0.5rem;
 }
@@ -33,4 +39,11 @@ footer {
   flex-direction: column;
   align-items: start;
   justify-content: start;
+}
+
+#roster li,
+#your-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
 }

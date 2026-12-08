@@ -1,13 +1,13 @@
 const units = [
   // array containing all the units
-  { name: "devilfish", points: 95 },
-  { name: "twin lance", points: 185 },
-  { name: "commander farsight", points: 70 },
-  { name: "breacher team", points: 110 },
-  { name: "crisis battlesuits x3", points: 195 },
-  { name: "stealth battlesuits x5", points: 100 },
-  { name: "broadside battlesuit", points: 75 },
-  { name: "ghostkeel battlesuit", points: 170 },
+  { name: "Devilfish", points: 95 },
+  { name: "Twin lance", points: 185 },
+  { name: "Commander Farsight", points: 70 },
+  { name: "Breacher team", points: 110 },
+  { name: "Crisis battlesuits x3", points: 195 },
+  { name: "Stealth battlesuits x5", points: 100 },
+  { name: "Broadside battlesuit", points: 75 },
+  { name: "Ghostkeel battlesuit", points: 170 },
 ];
 // empty array we fill when building our list
 let armyList = [];
