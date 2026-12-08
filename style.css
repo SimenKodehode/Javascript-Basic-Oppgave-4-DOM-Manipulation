@@ -24,6 +24,9 @@ footer {
   gap: 15rem;
   height: 60vh;
 }
+.decoration-box h2 {
+  margin-bottom: 1rem;
+}
 #your-army {
   height: 60vh;
   overflow-y: auto;
