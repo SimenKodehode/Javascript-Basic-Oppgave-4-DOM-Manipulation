@@ -19,15 +19,16 @@ const maxPointsLimit = document.getElementById("points-limit");
 
 maxPointsLimit.addEventListener("input", renderArmy);
 
+// function for checking total points
 function calculateTotalPoints() {
-  // Loop to check how many points total you army costs
   let totalPoints = 0;
+  // Loop to check how many points total you army costs
   for (let i = 0; i < armyList.length; i++) {
     totalPoints += armyList[i].points;
   }
   return totalPoints;
 }
-
+// Loop that builds the list in the your army list
 function renderArmy() {
   yourListEl.innerHTML = "";
   for (let i = 0; i < armyList.length; i++) {
@@ -46,6 +47,7 @@ function renderArmy() {
   }
   totalPointsEl.textContent = calculateTotalPoints();
 
+  // IF ELSE check for if the list is over the max allocated points and changes the points text to red
   const limit = Number(maxPointsLimit.value);
   if (limit < calculateTotalPoints() && limit > 0) {
     totalPointsEl.style.color = "red";
@@ -54,6 +56,7 @@ function renderArmy() {
   }
 }
 
+//Loop that builds the avalable units list
 for (let i = 0; i < units.length; i++) {
   const li = document.createElement("li");
   li.textContent = `${units[i].name} - ${units[i].points} pts `;

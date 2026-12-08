@@ -5,12 +5,24 @@
   box-sizing: border-box;
 }
 
+:root {
+  --main-gray: #313940;
+  --secondary-gray: #687c8d;
+}
+
+body {
+  background-color: var(--main-gray);
+}
+
 header {
   height: 5vh;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  margin-top: 1rem;
+  color: var(--secondary-gray);
+  font-size: large;
 }
 main {
   height: 90vh;
@@ -27,10 +39,15 @@ footer {
   align-items: start;
   justify-content: flex-start;
   gap: 15rem;
-  height: 60vh;
+  height: 70vh;
+  width: 61.875rem;
+  background-color: var(--secondary-gray);
+  padding: 5rem;
+  border-radius: 1rem;
 }
 .decoration-box h2 {
   margin-bottom: 1rem;
+  font-size: xx-large;
 }
 #your-army {
   height: 60vh;
@@ -39,6 +56,10 @@ footer {
 }
 
 .decoration-box li {
+  margin-bottom: 0.5rem;
+}
+.decoration-box p {
+  font-size: larger;
   margin-bottom: 0.5rem;
 }
 
@@ -54,4 +75,16 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  font-size: large;
+}
+
+button {
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: #e4d4be;
+}
+label {
+  margin-bottom: 0.5rem;
+  font-size: larger;
 }
