@@ -1,3 +1,8 @@
+// Army list builder for the tabletop game warhammer 40K
+// The user can add/remove units from a preselected roster
+//A running tally keeps track of the total points cost and
+// warns the user when the toal exeeds the ammount they put as their max point limit
+
 const units = [
   // array containing all the units
   { name: "Devilfish", points: 95 },
@@ -17,31 +22,33 @@ const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
 const maxPointsLimit = document.getElementById("points-limit");
 
-maxPointsLimit.addEventListener("input", renderArmy); //event listener that checks if your over your max point limit
+maxPointsLimit.addEventListener("input", renderArmy); //event listener that triggers if you are over your max point limit
 
-// function for checking total points
+// function that adds up total point cost of your army list
 function calculateTotalPoints() {
   let totalPoints = 0;
-  // Loop to check how many points total you army costs
+  // Loop that adds up the points
   for (let i = 0; i < armyList.length; i++) {
     totalPoints += armyList[i].points;
   }
   return totalPoints;
 }
-// Loop that builds the list in the your army list
+
+// Function
 function renderArmy() {
-  yourListEl.innerHTML = "";
+  yourListEl.innerHTML = ""; // clears old list so we dont get duplicates
+  // Loop that builds the list
   for (let i = 0; i < armyList.length; i++) {
     const li = document.createElement("li");
     li.textContent = `${armyList[i].name} - ${armyList[i].points} pts`;
 
-    const btn = document.createElement("button"); //creates the remove bitton
+    const btn = document.createElement("button"); //creates the "remove" button
     btn.textContent = "remove";
 
-    li.appendChild(btn); //appends the button to the html
-    yourListEl.appendChild(li); //appends the list to the html
+    li.appendChild(btn); //appends the button to the li
+    yourListEl.appendChild(li); //appends the li to the list
 
-    // event listener for checking if you click the remove button
+    // event listener for removing units that triggers when you click the remove button
     btn.addEventListener("click", function () {
       armyList.splice(i, 1);
       renderArmy();
@@ -58,18 +65,18 @@ function renderArmy() {
   }
 }
 
-//Loop that builds the avalable units list
+//Loop that builds the available units list
 for (let i = 0; i < units.length; i++) {
   const li = document.createElement("li");
   li.textContent = `${units[i].name} - ${units[i].points} pts `;
 
-  const btn = document.createElement("button"); //creates the "add" button on the avalable units list
+  const btn = document.createElement("button"); //creates the "add" button on the available units list
   btn.textContent = "add";
 
-  li.appendChild(btn); //appends the button to the html
-  list.appendChild(li); //appends the list to the html
+  li.appendChild(btn); //appends the button to the li
+  list.appendChild(li); //appends the li to the list
 
-  // event listener that checks if you click the add button
+  // event listener for adding units that triggers if you click the add button
   btn.addEventListener("click", function () {
     armyList.push(units[i]);
     renderArmy();
