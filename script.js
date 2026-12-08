@@ -20,6 +20,7 @@ const maxPointsLimit = document.getElementById("points-limit");
 maxPointsLimit.addEventListener("input", renderArmy);
 
 function calculateTotalPoints() {
+  // Loop to check how many points total you army costs
   let totalPoints = 0;
   for (let i = 0; i < armyList.length; i++) {
     totalPoints += armyList[i].points;
