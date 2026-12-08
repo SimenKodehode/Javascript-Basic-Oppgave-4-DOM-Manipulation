@@ -8,6 +8,7 @@
 :root {
   --main-gray: #313940;
   --secondary-gray: #687c8d;
+  --beige: #e4d4be;
 }
 
 body {
@@ -20,9 +21,12 @@ header {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin-top: 1rem;
-  color: var(--secondary-gray);
+  margin-top: 2rem;
   font-size: large;
+}
+header h1,
+header h2 {
+  color: var(--beige);
 }
 main {
   height: 90vh;
@@ -82,7 +86,13 @@ button {
   padding: 0.5rem 0.5rem;
   border-radius: 0.5rem;
   border: none;
-  background-color: #e4d4be;
+  background-color: var(--beige);
+}
+button:hover {
+  transform: scale(1.05);
+}
+button:active {
+  transform: scale(0.95);
 }
 label {
   margin-bottom: 0.5rem;

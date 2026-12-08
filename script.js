@@ -1,7 +1,7 @@
-// Army list builder for the tabletop game warhammer 40K
+// Army list builder for the tabletop game Warhammer 40K
 // The user can add/remove units from a preselected roster
 //A running tally keeps track of the total points cost and
-// warns the user when the toal exeeds the ammount they put as their max point limit
+// warns the user when the total exceeds the amount they put as their max point limit
 
 const units = [
   // array containing all the units
@@ -22,7 +22,7 @@ const totalPointsEl = document.getElementById("total-points");
 const list = document.getElementById("roster");
 const maxPointsLimit = document.getElementById("points-limit");
 
-maxPointsLimit.addEventListener("input", renderArmy); //event listener that triggers if you are over your max point limit
+maxPointsLimit.addEventListener("input", renderArmy); //event listener that triggers when the point total changes
 
 // function that adds up total point cost of your army list
 function calculateTotalPoints() {
@@ -34,10 +34,10 @@ function calculateTotalPoints() {
   return totalPoints;
 }
 
-// Function
+// Function that rebuilds the army list, the total points and warning
 function renderArmy() {
   yourListEl.innerHTML = ""; // clears old list so we dont get duplicates
-  // Loop that builds the list
+  // Loop that builds the army list
   for (let i = 0; i < armyList.length; i++) {
     const li = document.createElement("li");
     li.textContent = `${armyList[i].name} - ${armyList[i].points} pts`;
@@ -59,7 +59,7 @@ function renderArmy() {
   // IF ELSE check for if the list is over the max allocated points and changes the points text to red
   const limit = Number(maxPointsLimit.value);
   if (limit < calculateTotalPoints() && limit > 0) {
-    totalPointsEl.style.color = "red";
+    totalPointsEl.style.color = "#ff0000";
   } else {
     totalPointsEl.style.color = "";
   }
